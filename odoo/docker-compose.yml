@@ -1,8 +1,4 @@
 services:
-  # Instance Odoo locale (Community 17.0) + sa base dédiée : permet de démontrer
-  # toute la chaîne (backend_futurekawa -> ce service -> Odoo) sans dépendre d'un
-  # compte Odoo.com externe. En production, ces deux services seraient remplacés
-  # par l'URL/DB/API key d'une instance Odoo déjà hébergée (voir .env.example).
   odoo_db:
     image: postgres:15
     container_name: odoo-db
