@@ -132,3 +132,13 @@ def test_unreachable_and_unknown_country(client):
 
 def test_health(client):
     assert client.get("/health").json() == {"status": "ok"}
+
+
+@respx.mock
+def test_country_list_reads_names_from_the_apis(client):
+    respx.get(f"{BRAZIL}/countries/1").mock(return_value=httpx.Response(200, json={"id": 1, "name": "Brasil"}))
+    respx.get(f"{ECUADOR}/countries/2").mock(side_effect=httpx.ConnectError("offline"))
+    assert client.get("/countries").json() == [
+        {"id": 1, "name": "Brasil", "url": BRAZIL},
+        {"id": 2, "name": None, "url": ECUADOR},
+    ]

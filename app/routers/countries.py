@@ -4,6 +4,7 @@ Countries are identified by their database id (country.id). Every call is
 relayed to that country's API with `country_id` as a filter, preserving the
 country API's status code (409/422 stay 409/422; only unreachable -> 503).
 """
+import asyncio
 from datetime import datetime
 from typing import Any, Optional
 
@@ -44,7 +45,16 @@ async def _relay(country_id: int, method: str, path: str, *,
 
 @router.get("")
 async def list_countries():
-    return [{"id": c, "url": url} for c, url in COUNTRY_URLS.items()]
+    """Configured countries with their name read from their API (None if unreachable)."""
+    async def one(country_id: int, url: str) -> dict:
+        try:
+            response = await relay("GET", f"{url}/countries/{country_id}")
+            name = response.json().get("name") if response.status_code == 200 else None
+        except httpx.RequestError:
+            name = None
+        return {"id": country_id, "name": name, "url": url}
+
+    return list(await asyncio.gather(*(one(c, url) for c, url in COUNTRY_URLS.items())))
 
 
 # --- Settings and reference data -------------------------------------------
