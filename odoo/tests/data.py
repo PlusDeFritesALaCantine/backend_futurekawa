@@ -11,7 +11,7 @@ FARMS = {1: [{"id": 1, "name": "Fazenda X", "country_id": 1},
 
 
 def batch(id_=1, warehouse_id=1, farm=(1, "Fazenda X"), storage="2026-05-19T00:00:00Z"):
-    return {"id": id_, "storage_date": storage, "status": "ok", "warehouse_id": warehouse_id,
+    return {"id": id_, "code": f"LOT-BR-{id_:03d}", "storage_date": storage, "status": "ok", "warehouse_id": warehouse_id,
             "farm_id": farm[0], "warehouse": {"id": warehouse_id, "address": None, "country_id": 1},
             "farm": {"id": farm[0], "name": farm[1], "location": "Brazil", "country_id": 1}}
 

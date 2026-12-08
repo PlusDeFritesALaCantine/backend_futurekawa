@@ -26,7 +26,8 @@ def test_ok_batch_without_alert():
     assert build_chatter_body(B, idx) is None
     assert should_schedule_activity(B, idx) is False
     vals = build_lot_vals(B, 1, "Brazil", product_id=1, idx=idx)
-    assert vals["name"] == vals["x_futurekawa_lot_id"] == "1:1"
+    assert vals["name"] == "LOT-BR-001"
+    assert vals["x_futurekawa_lot_id"] == "1:1"
     assert vals["x_futurekawa_pays"] == "Brazil"
     assert vals["x_futurekawa_exploitation"] == "Fazenda X"
     assert vals["x_futurekawa_entrepot_id"] == "1"

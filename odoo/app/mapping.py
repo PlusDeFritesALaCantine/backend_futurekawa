@@ -76,7 +76,7 @@ def build_lot_vals(batch: dict, country_id: int, country_name: str, product_id: 
     are only filled when the warehouse has an active out-of-range reading."""
     key = odoo_business_key(country_id, batch["id"])
     vals = {
-        "name": key,
+        "name": batch.get("code") or key,  # display name; matching uses x_futurekawa_lot_id
         "product_id": product_id,
         "x_futurekawa_lot_id": key,
         "x_futurekawa_pays": country_name,  # display only, never used to match
